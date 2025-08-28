@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Diary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="diary-container">
+        <!-- Cover page -->
+        <div class="cover-page" id="coverPage">
+            <div class="image-container">
+                <img src="\assets\143477-floral-corner-decoration-free-clipart-hd.png" alt="image is not responding"
+                    class="cover-img">
+                <h1 class="cover-title">My Personal Diary</h1>
+                <p class="cover-subtitle">A place for thoughts, memories, and reflections</p>
+                <button class="open-diary-btn" onclick="openDiary()">Open Diary</button>
+            </div>
+        </div>
+
+
+        <div class="book">
+            <!-- Added close diary button -->
+            <button class="close-diary-btn" id="closeDiaryBtn" onclick="closeDiary()" style="display: none;">×</button>
+
+            <div class="pages-container">
+                <!-- Left Page - Writing -->
+                <div class="page left-page" id="writePage">
+                    <!-- 📌 Open diary page image -->
+                    <img src="\assets\2eb263df9f71772c0b6d2d4a0d58eda1-removebg-preview.png" alt="image is not responding" class="page-img">
+                    <div class="page-content">
+                        <h2 class="page-header">Today's Entry</h2>
+                        <textarea class="diary-textarea" id="diaryText"
+                            placeholder="Dear Diary,&#10;&#10;Today was..."></textarea>
+                        <button class="save-btn" onclick="saveEntry()">Save Entry</button>
+                    </div>
+                </div>
+
+                <!-- Right Page - Entries List -->
+                <div class="page right-page" id="entriesPage">
+                    <!-- 📌 Open diary page image -->
+                    <img src="\assets\0f842b3cb65370029054aec1362b238d-removebg-preview.png" alt="image is not responding" class="page-img">
+                    <div class="page-content">
+                        <h2 class="page-header">My Entries</h2>
+                        <div class="search-container">
+                            <input type="text" class="search-input" id="searchInput"
+                                placeholder="Search your entries..." oninput="searchEntries()">
+                            <button class="search-clear" id="searchClear" onclick="clearSearch()"
+                                style="display: none;">×</button>
+                        </div>
+                        <div class="search-results-info" id="searchInfo" style="display: none;"></div>
+                        <div class="entries-list" id="entriesList">
+                            <div class="no-entries">No entries yet. Start writing your first diary entry!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="previousPage()">← Write</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextPage()">Entries →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

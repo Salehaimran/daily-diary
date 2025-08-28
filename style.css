@@ -1,0 +1,706 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Kalam", cursive;
+    /* 📌 Diary background image */
+    background: url("https://thumbs.dreamstime.com/b/soft-pastel-floral-diary-background-blank-inspiring-naturethemed-page-your-thoughts-creations-unleash-inner-artist-389672882.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.cover-img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 50px;
+    margin-bottom: 0px;
+}
+
+.page-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.3;
+    /* halka dikhana taki likhayi upar clear rahe */
+}
+
+.page-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+body {
+    font-family: "Kalam", cursive;
+    /* background: linear-gradient(135deg, #8b4513 0%, #a0522d 25%, #cd853f 50%, #d2691e 75%, #8b4513 100%); */
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    /* Added overflow hidden to prevent scrolling issues */
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(114, 93, 83, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(205, 133, 63, 0.3) 0%, transparent 50%);
+    background-size: 300px 300px, 400px 400px, 350px 350px;
+    pointer-events: none;
+}
+
+.diary-container {
+    position: relative;
+    width: 100%;
+    /* Reduced max-width for single page view */
+    max-width: min(500px, 90vw);
+    height: min(600px, 80vh);
+    perspective: 1500px;
+    z-index: 1;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    background: linear-gradient(145deg, #654321 0%, #8b4513 50%, #654321 100%);
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    /* Added overflow hidden to contain content */
+    overflow: hidden;
+}
+
+.book::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    background: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 2px,
+            rgba(139, 69, 19, 0.1) 2px,
+            rgba(139, 69, 19, 0.1) 4px);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* Added close diary button styles */
+.close-diary-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(145deg, #dc143c, #b22222);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-diary-btn:hover {
+    background: linear-gradient(145deg, #b22222, #dc143c);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.pages-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.page {
+    position: absolute;
+    /* Changed width to 100% for single page view */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fff8dc 0%, #f5f5dc 50%, #fffacd 100%);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+    /* Added overflow hidden to prevent content overflow */
+    overflow: hidden;
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(transparent,
+            transparent 24px,
+            rgba(173, 216, 230, 0.3) 24px,
+            rgba(173, 216, 230, 0.3) 25px);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.left-page {
+    left: 0;
+    /* Removed border-right for single page */
+    transform-origin: center;
+    z-index: 2;
+}
+
+.right-page {
+    left: 0;
+    /* Removed border-left and changed positioning */
+    transform-origin: center;
+    transform: rotateY(0deg);
+    z-index: 1;
+}
+
+/* Updated flip animation for single page view */
+.page.flipped {
+    transform: rotateY(180deg);
+}
+
+/* .left-page.flipped {
+  transform: rotateY(-180deg);
+} */
+
+.page-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    /* Added overflow handling for page content */
+    overflow: hidden;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #8b4513;
+    font-weight: 700;
+    font-size: 24px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    /* Made header responsive */
+    flex-shrink: 0;
+}
+
+.cover-page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #654321 0%, #8b4513 50%, #654321 100%);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #f5deb3;
+    text-align: center;
+    z-index: 10;
+    transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-origin: left center;
+}
+
+.cover-page.opened {
+    transform: rotateY(-180deg);
+}
+
+.cover-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cover-subtitle {
+    font-size: 18px;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.open-diary-btn {
+    background: linear-gradient(145deg, #3fd21e, #3fb1cd);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    color: white;
+    font-family: "Kalam", cursive;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    margin-left: 300px;
+    margin-bottom: 50px;
+}
+
+.open-diary-btn:hover {
+    background: linear-gradient(145deg, #3fd21e, #3fb1cd);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.image-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.cover-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.cover-title {
+    position: absolute;
+    margin: 50px;
+    margin-top: 50px;
+    margin-left: 150px;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    font-family: 'Kalam', cursive;
+}
+
+.cover-subtitle{
+    position: absolute;
+    margin: 100px;
+    margin-left: 150px;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    font-family: 'Kalam', cursive;    
+}
+
+.cover-title {
+    top: 30%;
+    font-size: 40px;
+}
+
+.cover-subtitle {
+    top: 45%;
+    font-size: 18px;
+}
+
+.open-diary-btn {
+    top: 60%;
+    /* background: rgba(0, 0, 0, 0.6); */
+    /* color: #fff; */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.search-container {
+    margin-bottom: 15px;
+    position: relative;
+    /* Made search container flexible */
+    flex-shrink: 0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #d2691e;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    font-family: "Kalam", cursive;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #8b4513;
+    box-shadow: 0 0 10px rgba(139, 69, 19, 0.3);
+}
+
+.search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #8b4513;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.search-clear:hover {
+    background: rgba(139, 69, 19, 0.1);
+}
+
+.diary-textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: "Kalam", cursive;
+    font-size: 16px;
+    line-height: 25px;
+    color: #2f4f4f;
+    resize: none;
+    padding: 10px 0;
+    /* Added overflow handling for textarea */
+    overflow-y: auto;
+}
+
+.diary-textarea::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.save-btn {
+    background: linear-gradient(145deg, #d2691e, #cd853f);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    color: white;
+    font-family: "Kalam", cursive;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    /* Made save button flexible */
+    flex-shrink: 0;
+}
+
+.save-btn:hover {
+    background: linear-gradient(145deg, #cd853f, #d2691e);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.entries-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+    /* Improved scrolling behavior */
+    min-height: 0;
+}
+
+.entry-item {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #d2691e;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.entry-item.editing {
+    border-left-color: #228b22;
+    background: rgba(34, 139, 34, 0.1);
+}
+
+.entry-date {
+    font-size: 12px;
+    color: #8b4513;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.entry-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #2f4f4f;
+    margin-bottom: 10px;
+    /* Added word wrapping for long text */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.entry-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    background: none;
+    border: 1px solid #d2691e;
+    color: #d2691e;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-family: "Kalam", cursive;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: #d2691e;
+    color: white;
+}
+
+.action-btn.delete {
+    border-color: #dc143c;
+    color: #dc143c;
+}
+
+.action-btn.delete:hover {
+    background: #dc143c;
+    color: white;
+}
+
+.action-btn.save {
+    border-color: #228b22;
+    color: #228b22;
+}
+
+.action-btn.save:hover {
+    background: #228b22;
+    color: white;
+}
+
+.edit-textarea {
+    width: 100%;
+    min-height: 80px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #d2691e;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: "Kalam", cursive;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #2f4f4f;
+    resize: vertical;
+    outline: none;
+}
+
+.navigation {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.nav-btn {
+    background: linear-gradient(145deg, #8b4513, #a0522d);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: white;
+    font-family: "Kalam", cursive;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: linear-gradient(145deg, #a0522d, #8b4513);
+    transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.entries-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.entries-list::-webkit-scrollbar-track {
+    background: rgba(139, 69, 19, 0.1);
+    border-radius: 3px;
+}
+
+.entries-list::-webkit-scrollbar-thumb {
+    background: rgba(139, 69, 19, 0.3);
+    border-radius: 3px;
+}
+
+.entries-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 69, 19, 0.5);
+}
+
+.no-entries {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    margin-top: 50px;
+}
+
+.highlight {
+    background-color: #ffff99;
+    padding: 1px 2px;
+    border-radius: 2px;
+}
+
+.search-results-info {
+    font-size: 12px;
+    color: #8b4513;
+    margin-bottom: 10px;
+    text-align: center;
+    font-style: italic;
+    /* Made search info flexible */
+    flex-shrink: 0;
+}
+
+/* Improved responsive design to prevent overflow */
+@media (max-width: 768px) {
+    .diary-container {
+        max-width: 90vw;
+        height: min(500px, 75vh);
+    }
+
+    .book {
+        padding: 15px;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    .page-header {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .diary-textarea {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .navigation {
+        bottom: -50px;
+    }
+
+    .nav-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .cover-title {
+        font-size: 28px;
+    }
+
+    .cover-subtitle {
+        font-size: 16px;
+    }
+
+    .close-diary-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .diary-container {
+        height: min(400px, 70vh);
+        max-width: 95vw;
+    }
+
+    .page {
+        padding: 12px;
+    }
+
+    .page-header {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .diary-textarea {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .cover-title {
+        font-size: 22px;
+    }
+
+    .open-diary-btn {
+        font-size: 16px;
+        padding: 12px 24px;
+    }
+
+    .search-input {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .entry-item {
+        padding: 12px;
+    }
+
+    .entry-text {
+        font-size: 13px;
+    }
+}
+
+/* Added very small screen support */
+@media (max-width: 320px) {
+    .diary-container {
+        height: min(350px, 65vh);
+    }
+
+    .book {
+        padding: 10px;
+    }
+
+    .page {
+        padding: 10px;
+    }
+
+    .cover-title {
+        font-size: 20px;
+    }
+
+    .open-diary-btn {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}
